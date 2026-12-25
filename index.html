@@ -1,0 +1,1358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techora - Smart Tech Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #111;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.top-bar {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 7px;
+    font-size: 11px;
+}
+
+.top-bar span {
+    color: #ff6b45;
+    font-weight: bold;
+}
+
+header {
+    height: 65px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    width: 25px;
+    height: 25px;
+    background: #111;
+    color: white;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+    font-size: 13px;
+}
+
+nav a {
+    color: #777;
+    transition: .2s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #111;
+}
+
+.header-actions {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.header-actions button {
+    border: none;
+    background: none;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.cart-count {
+    background: #111;
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    padding: 3px 6px;
+    margin-left: -15px;
+    margin-top: -18px;
+}
+
+.container {
+    max-width: 1140px;
+    margin: auto;
+    padding: 0 15px;
+}
+
+/* HERO */
+
+.hero {
+    height: 265px;
+    margin: 18px 0 0;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    background:
+    linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,.1)),
+    url("https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=1600") center/cover;
+}
+
+.hero h1 {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%,-50%);
+    color: white;
+    font-size: clamp(70px, 15vw, 150px);
+    font-weight: 900;
+    letter-spacing: -8px;
+}
+
+/* SEARCH */
+
+.search-box {
+    position: relative;
+    z-index: 2;
+    background: white;
+    border-radius: 25px;
+    margin-top: -1px;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 -5px 20px rgba(0,0,0,.04);
+}
+
+.search-box h2 {
+    font-size: 20px;
+}
+
+.search-input {
+    background: #f5f5f5;
+    border-radius: 25px;
+    padding: 10px 15px;
+    width: 320px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.search-input input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 12px;
+}
+
+/* SHOP */
+
+.shop-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 25px;
+    margin-top: 35px;
+    margin-bottom: 90px;
+}
+
+.sidebar h3 {
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 35px;
+}
+
+.category-btn {
+    border: none;
+    background: transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 12px;
+    color: #777;
+    transition: .2s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: #f4f4f4;
+    color: #111;
+}
+
+.category-btn.active span:last-child {
+    background: #f36d52;
+    color: white;
+    border-radius: 20px;
+    padding: 3px 7px;
+}
+
+.price-title {
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.price-values {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #111;
+    cursor: pointer;
+}
+
+.products-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 12px;
+    color: #888;
+}
+
+.products-top select {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #111;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* PRODUCTS */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px 20px;
+}
+
+.product-card {
+    min-width: 0;
+}
+
+.product-image {
+    height: 230px;
+    position: relative;
+    border-radius: 17px;
+    overflow: hidden;
+    background: #f2f2f2;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+}
+
+.category-tag {
+    position: absolute;
+    right: 9px;
+    top: 9px;
+    background: white;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 10px;
+}
+
+.sale-tag {
+    position: absolute;
+    left: 9px;
+    top: 9px;
+    background: #f36d52;
+    color: white;
+    border-radius: 20px;
+    padding: 5px 9px;
+    font-size: 10px;
+}
+
+.product-info {
+    padding: 12px 5px 0;
+}
+
+.product-name {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.rating-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+}
+
+.rating {
+    font-size: 10px;
+    color: #888;
+}
+
+.rating span {
+    color: #e4a62c;
+}
+
+.price {
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.product-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.add-btn,
+.view-btn {
+    flex: 1;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    padding: 11px 5px;
+    border-radius: 25px;
+    transition: .2s;
+}
+
+.add-btn {
+    background: white;
+    color: #111;
+}
+
+.add-btn:hover {
+    background: #eee;
+}
+
+.view-btn {
+    background: #111;
+    color: white;
+}
+
+.view-btn:hover {
+    background: #444;
+}
+
+/* EMPTY */
+
+.empty {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 70px 10px;
+    color: #888;
+}
+
+/* FOOTER */
+
+footer {
+    background: #f5f5f5;
+    padding: 55px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-logo {
+    margin-bottom: 15px;
+}
+
+.footer-description {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 260px;
+}
+
+.footer-column h4 {
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.footer-column a {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 12px;
+}
+
+.footer-column a:hover {
+    color: #111;
+}
+
+.copyright {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #e8e8e8;
+    padding-top: 22px;
+    margin-top: 45px;
+    color: #888;
+    font-size: 10px;
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 20;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 18px;
+    width: 420px;
+    max-width: 100%;
+    padding: 20px;
+    position: relative;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.close-modal {
+    position: absolute;
+    right: 28px;
+    top: 28px;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.modal-content h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.modal-add {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 25px;
+    background: #111;
+    color: white;
+    cursor: pointer;
+}
+
+/* CART */
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 360px;
+    max-width: 90%;
+    height: 100%;
+    background: white;
+    z-index: 30;
+    padding: 25px;
+    box-shadow: -5px 0 30px rgba(0,0,0,.12);
+    transition: .3s;
+    overflow-y: auto;
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.cart-header button {
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #eee;
+    padding: 12px 0;
+}
+
+.cart-item img {
+    width: 65px;
+    height: 65px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.cart-item-info {
+    flex: 1;
+    font-size: 12px;
+}
+
+.cart-item-info p {
+    margin-top: 7px;
+    color: #888;
+}
+
+.remove-item {
+    border: none;
+    background: none;
+    color: #f36d52;
+    cursor: pointer;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+.checkout {
+    width: 100%;
+    background: #111;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 25px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+@media(max-width: 800px) {
+    header {
+        padding: 0 4%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .shop-layout {
+        grid-template-columns: 160px 1fr;
+        gap: 15px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-image {
+        height: 190px;
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        height: 60px;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        height: 180px;
+        border-radius: 15px;
+    }
+
+    .hero h1 {
+        font-size: 80px;
+    }
+
+    .search-box {
+        padding: 15px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .shop-layout {
+        display: block;
+        margin-top: 20px;
+    }
+
+    .sidebar {
+        margin-bottom: 25px;
+    }
+
+    .category-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .category-btn {
+        white-space: nowrap;
+        gap: 8px;
+        background: #f5f5f5;
+    }
+
+    .price-filter {
+        margin-bottom: 20px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 12px;
+    }
+
+    .product-image {
+        height: 155px;
+        border-radius: 12px;
+    }
+
+    .product-name {
+        font-size: 12px;
+    }
+
+    .rating {
+        font-size: 9px;
+    }
+
+    .price {
+        font-size: 12px;
+    }
+
+    .product-buttons {
+        gap: 4px;
+    }
+
+    .add-btn,
+    .view-btn {
+        font-size: 10px;
+        padding: 9px 3px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 15px;
+    }
+
+    .copyright {
+        gap: 10px;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    Free shipping on orders over <span>$100</span> · Order in minutes via WhatsApp
+</div>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">T</div>
+        Techora
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#shop" class="active">Shop</a>
+        <a href="#shop">Wishlist</a>
+        <a href="#shop">Audio</a>
+        <a href="#shop">Checkout</a>
+    </nav>
+
+    <div class="header-actions">
+        <button onclick="focusSearch()">⌕</button>
+        <button onclick="toggleCart()">♧</button>
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+</header>
+
+<div class="container">
+
+    <section class="hero">
+        <h1>Shop</h1>
+    </section>
+
+    <section class="search-box">
+        <h2>Give all you need</h2>
+
+        <div class="search-input">
+            <span>⌕</span>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products..."
+                oninput="renderProducts()"
+            >
+        </div>
+    </section>
+
+    <main class="shop-layout" id="shop">
+
+        <aside class="sidebar">
+
+            <h3>Category</h3>
+
+            <div class="category-list" id="categoryList"></div>
+
+            <div class="price-filter">
+                <div class="price-title">Max price</div>
+
+                <div class="price-values">
+                    <span>$0</span>
+                    <span id="maxPriceText">$900</span>
+                </div>
+
+                <input
+                    type="range"
+                    id="priceRange"
+                    min="0"
+                    max="900"
+                    value="900"
+                    oninput="updatePrice()"
+                >
+            </div>
+
+        </aside>
+
+        <section class="products-section">
+
+            <div class="products-top">
+                <span id="productCount">Showing 23 products</span>
+
+                <div>
+                    Sort:
+                    <select id="sortSelect" onchange="renderProducts()">
+                        <option value="featured">Featured</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+
+        </section>
+
+    </main>
+</div>
+
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <div class="logo footer-logo">
+                    <div class="logo-icon">T</div>
+                    Techora
+                </div>
+
+                <p class="footer-description">
+                    Smart gadgets for everyday life.
+                    A demo store built with plain HTML,
+                    CSS and a little JavaScript.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Shop</h4>
+                <a href="#shop">Watches</a>
+                <a href="#shop">Audio</a>
+                <a href="#shop">Phones</a>
+                <a href="#shop">Accessories</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Pages</h4>
+                <a href="#">Home</a>
+                <a href="#shop">All products</a>
+                <a href="#shop">Checkout</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Support</h4>
+                <a href="#">Shipping</a>
+                <a href="#">Returns</a>
+                <a href="#">FAQ</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <span>© 2026 Techora. Student project, not a real store.</span>
+            <span>Photos from Unsplash</span>
+        </div>
+
+    </div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+
+<div class="modal" id="productModal" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModal()">×</button>
+        <img id="modalImage" src="" alt="">
+        <h2 id="modalName"></h2>
+        <p id="modalDescription"></p>
+        <h3 id="modalPrice"></h3>
+        <br>
+        <button class="modal-add" id="modalAdd">Add to Cart</button>
+    </div>
+</div>
+
+<!-- CART -->
+
+<div class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button onclick="toggleCart()">×</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0</span>
+    </div>
+
+    <button class="checkout" onclick="checkout()">Checkout</button>
+
+</div>
+
+<script>
+const products = [
+    {
+        name: "Pulse Ultra Smartwatch",
+        category: "Watches",
+        price: 199,
+        rating: "4.9",
+        reviews: 124,
+        badge: "New",
+        image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600",
+        description: "A modern smartwatch with a stylish design and useful everyday features."
+    },
+    {
+        name: "Pulse Active Band",
+        category: "Watches",
+        price: 149,
+        rating: "4.7",
+        reviews: 86,
+        image: "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=600",
+        description: "A comfortable smart band for your daily activities."
+    },
+    {
+        name: "Pulse Sport Edition",
+        category: "Watches",
+        price: 129,
+        rating: "4.6",
+        reviews: 80,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",
+        description: "A sporty watch with a clean and minimal appearance."
+    },
+    {
+        name: "Aura Minimal Watch",
+        category: "Watches",
+        price: 119,
+        rating: "4.5",
+        reviews: 42,
+        badge: "New",
+        image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600",
+        description: "Minimal design made for everyday style."
+    },
+    {
+        name: "Pulse Rugged",
+        category: "Watches",
+        price: 169,
+        rating: "4.8",
+        reviews: 55,
+        image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600",
+        description: "A rugged smartwatch designed for active lifestyles."
+    },
+    {
+        name: "Studio Pro Headphones",
+        category: "Audio",
+        price: 89,
+        rating: "4.7",
+        reviews: 120,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
+        description: "Comfortable headphones with a modern sound experience."
+    },
+    {
+        name: "Silence ANC Max",
+        category: "Audio",
+        price: 249,
+        rating: "4.9",
+        reviews: 90,
+        badge: "Hot",
+        image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600",
+        description: "Premium headphones for focused listening."
+    },
+    {
+        name: "Aero Max Wireless",
+        category: "Audio",
+        price: 279,
+        rating: "4.8",
+        reviews: 70,
+        image: "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=600",
+        description: "Wireless headphones with a comfortable fit."
+    },
+    {
+        name: "Nordic On-Ear",
+        category: "Audio",
+        price: 59,
+        rating: "4.5",
+        reviews: 40,
+        image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600",
+        description: "Simple on-ear headphones for everyday use."
+    },
+    {
+        name: "Buds Air Pro",
+        category: "Audio",
+        price: 129,
+        rating: "4.8",
+        reviews: 210,
+        badge: "Hot",
+        image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600",
+        description: "Compact wireless earbuds with a charging case."
+    },
+    {
+        name: "Buds Duo",
+        category: "Audio",
+        price: 99,
+        rating: "4.6",
+        reviews: 95,
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600",
+        description: "Small wireless earbuds for music and calls."
+    },
+    {
+        name: "Buds Neon",
+        category: "Audio",
+        price: 59,
+        rating: "4.4",
+        reviews: 50,
+        badge: "Sale",
+        image: "https://images.unsplash.com/photo-1605464315542-bda3e2f4e605?w=600",
+        description: "Wireless earbuds with a bold modern look."
+    },
+    {
+        name: "Boom Portable Speaker",
+        category: "Audio",
+        price: 79,
+        rating: "4.7",
+        reviews: 110,
+        badge: "Hot",
+        image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",
+        description: "Portable speaker for music wherever you go."
+    },
+    {
+        name: "Home Hub Speaker",
+        category: "Audio",
+        price: 69,
+        rating: "4.5",
+        reviews: 60,
+        image: "https://images.unsplash.com/photo-1589003077984-894e133dabab?w=600",
+        description: "A compact speaker for your home."
+    },
+    {
+        name: "Nova Ultra 5G",
+        category: "Phones",
+        price: 899,
+        rating: "4.8",
+        reviews: 130,
+        badge: "New",
+        image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600",
+        description: "A modern smartphone with a premium design."
+    },
+    {
+        name: "Nova X Smartphone",
+        category: "Phones",
+        price: 699,
+        rating: "4.7",
+        reviews: 100,
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600",
+        description: "A smartphone made for everyday use."
+    },
+    {
+        name: "Nova Lite",
+        category: "Phones",
+        price: 399,
+        rating: "4.5",
+        reviews: 80,
+        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600",
+        description: "A lightweight phone with a clean design."
+    },
+    {
+        name: "Snap Instant Camera",
+        category: "Cameras",
+        price: 99,
+        rating: "4.6",
+        reviews: 70,
+        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600",
+        description: "Capture special moments with an instant camera."
+    },
+    {
+        name: "Vision Mirrorless",
+        category: "Cameras",
+        price: 549,
+        rating: "4.9",
+        reviews: 120,
+        badge: "Hot",
+        image: "https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?w=600",
+        description: "A powerful camera for creative photography."
+    },
+    {
+        name: "Fast Charger 65W",
+        category: "Accessories",
+        price: 29,
+        rating: "4.7",
+        reviews: 80,
+        badge: "Sale",
+        image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600",
+        description: "A compact fast charger for compatible devices."
+    },
+    {
+        name: "Slim Wireless Keyboard",
+        category: "Accessories",
+        price: 49,
+        rating: "4.5",
+        reviews: 60,
+        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600",
+        description: "A slim keyboard for your desk setup."
+    },
+    {
+        name: "Retro Mechanical Keyboard",
+        category: "Accessories",
+        price: 89,
+        rating: "4.8",
+        reviews: 75,
+        badge: "New",
+        image: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=600",
+        description: "A mechanical keyboard with a retro-inspired style."
+    },
+    {
+        name: "Glide Wireless Mouse",
+        category: "Accessories",
+        price: 25,
+        rating: "4.4",
+        reviews: 110,
+        image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600",
+        description: "A comfortable wireless mouse for everyday work."
+    }
+];
+
+const categories = [
+    "All products",
+    "Watches",
+    "Audio",
+    "Phones",
+    "Cameras",
+    "Accessories"
+];
+
+let selectedCategory = "All products";
+let maxPrice = 900;
+let cart = JSON.parse(localStorage.getItem("techoraCart")) || [];
+
+const grid = document.getElementById("productsGrid");
+
+function renderCategories() {
+    const list = document.getElementById("categoryList");
+
+    list.innerHTML = categories.map(category => {
+        const count = category === "All products"
+            ? products.length
+            : products.filter(p => p.category === category).length;
+
+        return `
+            <button class="category-btn ${selectedCategory === category ? "active" : ""}"
+                onclick="selectCategory('${category}')">
+                <span>${category}</span>
+                <span>${count}</span>
+            </button>
+        `;
+    }).join("");
+}
+
+function selectCategory(category) {
+    selectedCategory = category;
+    renderCategories();
+    renderProducts();
+}
+
+function updatePrice() {
+    maxPrice = Number(document.getElementById("priceRange").value);
+    document.getElementById("maxPriceText").textContent = "$" + maxPrice;
+    renderProducts();
+}
+
+function renderProducts() {
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const sort = document.getElementById("sortSelect").value;
+
+    let filtered = products.filter(product => {
+        const matchesCategory =
+            selectedCategory === "All products" ||
+            product.category === selectedCategory;
+
+        const matchesSearch =
+            product.name.toLowerCase().includes(search) ||
+            product.category.toLowerCase().includes(search);
+
+        return matchesCategory &&
+               matchesSearch &&
+               product.price <= maxPrice;
+    });
+
+    if (sort === "low") {
+        filtered.sort((a,b) => a.price - b.price);
+    }
+
+    if (sort === "high") {
+        filtered.sort((a,b) => b.price - a.price);
+    }
+
+    if (sort === "name") {
+        filtered.sort((a,b) => a.name.localeCompare(b.name));
+    }
+
+    document.getElementById("productCount").textContent =
+        `Showing ${filtered.length} products`;
+
+    if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">No products found.</div>`;
+        return;
+    }
+
+    grid.innerHTML = filtered.map(product => {
+        const index = products.indexOf(product);
+
+        return `
+            <article class="product-card">
+
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}"
+                         loading="lazy">
+
+                    <span class="category-tag">${product.category}</span>
+
+                    ${product.badge
+                        ? `<span class="sale-tag">${product.badge}</span>`
+                        : ""}
+                </div>
+
+                <div class="product-info">
+
+                    <div class="product-name">${product.name}</div>
+
+                    <div class="rating-price">
+                        <div class="rating">
+                            <span>★</span> ${product.rating}
+                            (${product.reviews} reviews)
+                        </div>
+
+                        <div class="price">$${product.price}</div>
+                    </div>
+
+                    <div class="product-buttons">
+                        <button class="add-btn" onclick="addToCart(${index})">
+                            Add to Cart
+                        </button>
+
+                        <button class="view-btn" onclick="viewProduct(${index})">
+                            View
+                        </button>
+                    </div>
+
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+function addToCart(index) {
+    const product = products[index];
+    const existing = cart.find(item => item.name === product.name);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            quantity: 1
+        });
+    }
+
+    saveCart();
+}
+
+function saveCart() {
+    localStorage.setItem("techoraCart", JSON.stringify(cart));
+    updateCart();
+}
+
+function updateCart() {
+    const count = cart.reduce((sum,item) => sum + item.quantity, 0);
+
+    document.getElementById("cartCount").textContent = count;
+
+    const cartItems = document.getElementById("cartItems");
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p style='color:#888;text-align:center;padding:30px 0'>Your cart is empty.</p>";
+    } else {
+        cartItems.innerHTML = cart.map((item,index) => `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}">
+
+                <div class="cart-item-info">
+                    <strong>${item.name}</strong>
+                    <p>$${item.price} × ${item.quantity}</p>
+                </div>
+
+                <button class="remove-item" onclick="removeItem(${index})">
+                    Remove
+                </button>
+            </div>
+        `).join("");
+    }
+
+    const total = cart.reduce(
+        (sum,item) => sum + item.price * item.quantity, 0
+    );
+
+    document.getElementById("cartTotal").textContent = "$" + total;
+}
+
+function removeItem(index) {
+    cart.splice(index,1);
+    saveCart();
+}
+
+function toggleCart() {
+    document.getElementById("cartPanel").classList.toggle("open");
+}
+
+function viewProduct(index) {
+    const product = products[index];
+
+    document.getElementById("modalImage").src = product.image;
+    document.getElementById("modalName").textContent = product.name;
+    document.getElementById("modalDescription").textContent = product.description;
+    document.getElementById("modalPrice").textContent = "$" + product.price;
+
+    document.getElementById("modalAdd").onclick = () => {
+        addToCart(index);
+        closeModal();
+    };
+
+    document.getElementById("productModal").classList.add("show");
+}
+
+function closeModal() {
+    document.getElementById("productModal").classList.remove("show");
+}
+
+function closeModalOutside(event) {
+    if (event.target.id === "productModal") {
+        closeModal();
+    }
+}
+
+function focusSearch() {
+    document.getElementById("searchInput").focus();
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("This is a demo store. Checkout is not connected yet.");
+}
+
+renderCategories();
+renderProducts();
+updateCart();
+</script>
+
+</body>
+</html>
